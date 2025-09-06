@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-center min-vh-100 bg-light">
+    <div class="card shadow p-4" style="width: 100%; max-width: 400px; border-radius: 1rem;">
+        <div class="text-center mb-4">
+            <h3 class="mb-1">Welcome Back 👋</h3>
+            <p class="text-muted">Login to your account</p>
+        </div>
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {% for field in form %}
+            <div class="form-group mb-3">
+                <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                <div class="text-danger small mt-1">{{ field.errors|striptags }}</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+            <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-dark">Login</button>
+                <a href="/admin/" class="btn btn-outline-danger">Admin Panel</a>
+            </div>
+           <div class="text-center mt-4">
+    <a href="{% url 'social_role' 'employer' %}" class="btn btn-outline-danger w-100 mb-2">
+        <i class="fab fa-google me-2"></i> Sign in as Employer with Google
+    </a>
+    <a href="{% url 'social_role' 'seeker' %}" class="btn btn-outline-danger w-100">
+        <i class="fab fa-google me-2"></i> Sign in as Seeker with Google
+    </a>
+</div>
+
+        </form>
+        <div class="mt-4 text-center">
+            <a href="{% url 'register' %}" class="text-decoration-none">Don't have an account?
+                <strong>Register</strong></a><br>
+            <a href="{% url 'password_reset' %}" class="text-decoration-none mt-2 d-block">Forgot Password?</a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

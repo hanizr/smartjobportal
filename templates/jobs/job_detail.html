@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Job Details{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-7">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h1 class="card-title text-primary mb-4">{{ job.title }}</h1>
+                    <p class="card-text"><strong>Description:</strong> {{ job.description }}</p>
+                    <p class="card-text"><strong>Location:</strong> {{ job.location }}</p>
+                    <p class="card-text"><strong>Salary:</strong> {{ job.salary }}</p>
+
+                    <hr class="my-4">
+
+                    <!-- Seeker Actions -->
+                    {% if user.is_authenticated and user.is_seeker %}
+                        <div class="d-flex gap-2 mb-3">
+                            <a href="{% url 'apply_job' job.id %}" class="btn btn-primary btn-lg">Apply for this Job</a>
+                            <a href="{% url 'job_list' %}" class="btn btn-success btn-lg">Back to Jobs</a>
+                        </div>
+                    {% endif %}
+
+                    <!-- Employer-Specific Link -->
+                    {% if user.is_authenticated and user.is_employer %}
+                        <div class="mt-3">
+                            <a href="{% url 'job_applications' job.id %}" class="btn btn-info btn-lg">View Applications</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

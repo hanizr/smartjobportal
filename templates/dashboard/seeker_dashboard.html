@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container py-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mb-4">
+        <h2 class="mb-3 mb-md-0">Seeker Dashboard</h2>
+        <a href="{% url 'job_list' %}" class="btn btn-primary">
+            Browse Available Jobs
+        </a>
+    </div>
+    
+    <h4 class="mb-3">Your Applications</h4>
+    {% if applications %}
+        <ul class="list-group mb-4">
+            {% for app in applications %}
+                <li class="list-group-item">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <div>
+                            Applied to 
+                            <a href="{% url 'job_detail' app.job.id %}" class="fw-bold">{{ app.job.title }}</a>
+                            {% if app.status == 'Accepted' %}
+                                <span class="badge bg-success ms-2">Accepted</span>
+                            {% elif app.status == 'Rejected' %}
+                                <span class="badge bg-danger ms-2">Rejected</span>
+                            {% elif app.status == 'Published' %}
+                                <span class="badge bg-primary ms-2">Published</span>
+                            {% else %}
+                                <span class="badge bg-warning text-dark ms-2">Pending</span>
+                            {% endif %}
+                        </div>
+                        <div>
+                            {% if app.resume %}
+                                <a href="{{ app.resume.url }}" target="_blank" class="btn btn-info btn-sm">
+                                    View Resume
+                                </a>
+                            {% else %}
+                                <em class="text-muted">No resume uploaded</em>
+                            {% endif %}
+                        </div>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <div class="alert alert-info">No applications yet.</div>
+    {% endif %}
+
+    <div class="d-flex justify-content-end mt-4">
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Logout</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

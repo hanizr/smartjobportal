@@ -1,0 +1,33 @@
+# Python virtual environment
+.venv/
+
+# Python cache
+pycache/
+*.pyc
+*.pyo
+*.pyd
+
+# Django database
+db.sqlite3
+
+# Media files
+media/
+
+# VS Code settings
+.vscode/
+
+# Visual Studio files
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# SSL certificates
+localhost+*.pem
+localhost+*-key.pem
+*.crt
+*.key
+
+# Environment variables
+.env
